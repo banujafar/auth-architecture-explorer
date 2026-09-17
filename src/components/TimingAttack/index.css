@@ -1,0 +1,92 @@
+.ta-toggle {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.ta-toggle button {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.ta-toggle button:hover {
+  border-color: var(--text-muted);
+  background: #1c2128;
+}
+
+.ta-toggle button.active {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.ta-bar-row {
+  margin-bottom: 28px;
+}
+
+.ta-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.ta-ms {
+  color: var(--amber);
+}
+
+.ta-bar-track {
+  height: 14px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.ta-bar-fill {
+  height: 100%;
+  border-radius: 7px;
+}
+
+.ta-bar-fill.ta-real {
+  background: var(--green);
+}
+
+.ta-bar-fill.ta-fake {
+  background: var(--red);
+}
+
+.ta-bar-fill.ta-real.ta-bar-glow {
+  box-shadow: 0 0 10px 1px var(--green);
+}
+
+.ta-bar-fill.ta-fake.ta-bar-glow {
+  box-shadow: 0 0 10px 1px var(--red);
+}
+
+.ta-caption {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 8px 0 0;
+}
+
+.ta-callout {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-top: 12px;
+}
+
+.ta-callout p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.6;
+}

@@ -1,0 +1,119 @@
+import { useState } from "react";
+import Sheet from "../Sheet";
+import type { SheetContent } from "../Sheet/ISheet";
+import type { Stage } from "./IMiddlewarePipeline";
+import './index.css';
+import clsx from "clsx";
+import { FlowIcon } from "../Sheet/icons";
+
+const sheetContent: SheetContent = {
+    title: "SECTION 01",
+    subTitle: "SERVER.TS",
+    header: "The middleware pipeline",
+    description:
+        "Every request falls through the same eight layers, in this order. Order is the design: the rate limiter sits above the routers so abuse never reaches a DB-heavy handler.",
+    buttonText: "Send request",
+    footNote: "Why does the rate limiter run before auth, when req.user is usually undefined there? Because it still has to protect unauthenticated routes like /auth/login — the per-user check only activates once something upstream has populated req.user."
+};
+
+const stages: Stage[] = [
+    {
+        title: "express.json()",
+        description: "parses json bodies into req.body",
+        category: "PARSING",
+    },
+    {
+        title: "express.urlencoded({ extended: true })",
+        description: "parses form-encoded bodies",
+        category: "PARSING",
+    },
+    {
+        title: "helmet()",
+        description: "hardening HTTP headers (CSP, HSTS, X-Frame-Options)",
+        category: "SECURITY",
+    },
+    {
+        title: "cors({...})",
+        description: "origin allowlist, credentials: true for the cookie",
+        category: "SECURITY",
+    },
+    {
+        title: "morgan('dev', { skip: () => isTest })",
+        description: "request logger",
+        category: "LOGGING",
+    },
+    {
+        title: "rateLimiterMiddleware",
+        description: "runs before routes so abuse never reaches DB-heavy handlers",
+        category: "SECURITY",
+    },
+    {
+        title: "cookieParser()",
+        description: "turns the Cookie header into req.cookies",
+        category: "PARSING",
+    },
+    {
+        title: "routers",
+        description: "/auth -> authRouter",
+        category: "ROUTING",
+    },
+];
+
+function Slider({ activeSlideItemIndex }: { activeSlideItemIndex?: number }) {
+    console.log(activeSlideItemIndex ? (activeSlideItemIndex * 37 + 84) : 0)
+    return (
+        <div className="slider">
+            <span className="slider-pulse" style={{
+                top: activeSlideItemIndex ? (activeSlideItemIndex - 1) * 93 + 42  : 0,
+                opacity: activeSlideItemIndex ? 1 : 0
+            }}></span>
+            {stages.map((stage, index) => (
+                <div className={clsx("slider-item", {
+                    "active-slider-item": activeSlideItemIndex && index === activeSlideItemIndex - 1,
+                    "inactive-slider-item": activeSlideItemIndex && index !== activeSlideItemIndex - 1
+                })} data-category={stage.category} key={stage.title}>
+                    <span className="slider-item-left">
+                        <span className="slider-item-title">{stage.title}</span>
+                        <span className="slider-item-description">{stage.description}</span>
+                    </span>
+
+                    <span className="slider-item-category">{stage.category}</span>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+function ButtonSideTabs() {
+    return (
+        <div className="button-side-tabs">
+            <span>parsing / logging</span>
+            <span>security</span>
+            <span>routing</span>
+        </div>
+    );
+}
+
+export default function MiddlewarePipeline() {
+    const [activeSlideItemIndex, setActiveSlideItemIndex] = useState<number>()
+
+    const handleSendRequest = () => {
+        stages.forEach((_, index) => setTimeout(() => {
+            setActiveSlideItemIndex(index + 1)
+        }, 350 * (index + 1)))
+
+        setTimeout(() => setActiveSlideItemIndex(undefined), 350 * (stages.length + 1));
+    };
+
+    return (
+        <Sheet
+            {...sheetContent}
+            id="section-01"
+            onClick={handleSendRequest}
+            buttonSideTabs={<ButtonSideTabs />}
+            eyebrowIcon={<FlowIcon />}
+        >
+            <Slider activeSlideItemIndex={activeSlideItemIndex} />
+        </Sheet>
+    );
+}
