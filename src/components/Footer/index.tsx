@@ -7,10 +7,10 @@ export default function Footer() {
         Every interaction on this page is a client-side simulation. No real tokens, no real database.
       </p>
       <div className="app-footer-links">
-        <a href="#" target="_blank" rel="noopener">
+        <a href="https://github.com/banujafar/auth-architecture-explorer" target="_blank" rel="noopener">
           repository →
         </a>
-        <a href="#" target="_blank" rel="noopener">
+        <a href="https://dev.to/banujafar/building-an-auth-backend-jwt-refresh-tokens-rate-limiting-and-timing-attacks-explained-3mom" target="_blank" rel="noopener">
           dev.to article →
         </a>
       </div>

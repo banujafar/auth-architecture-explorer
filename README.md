@@ -9,7 +9,6 @@ the trade-offs behind each of those decisions.
 **Companion article:** [link]
 
 ![Hero screenshot](./public/hero.png)
-<!-- swap in a real screenshot or a short screen-recording GIF once you have one -->
 
 ---
 
