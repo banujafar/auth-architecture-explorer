@@ -5,8 +5,8 @@ Drizzle + Postgres auth backend — the request pipeline, access/refresh
 tokens, an atomic rate limiter, a timing-attack-safe login route, and
 the trade-offs behind each of those decisions.
 
-**Live demo:** [link]
-**Companion article:** [link]
+**Live demo:** [[link](https://auth-architecture-explorer.vercel.app/)]
+**Companion article:** [[link](https://dev.to/banujafar/building-an-auth-backend-jwt-refresh-tokens-rate-limiting-and-timing-attacks-explained-3mom)]
 
 ![Hero screenshot](./public/hero.png)
 
