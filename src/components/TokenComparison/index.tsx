@@ -61,7 +61,7 @@ const tokens: TokenData[] = [
     },
 ];
 
-function TokenBlocks({ sessionState, percent }: { sessionState: SessionState, percent: number }) {
+function TokenBlocks({ sessionState, percent, }: { sessionState: SessionState, percent: number }) {
     return (
         <div className="token-blocks">
             {tokens.map((token) => (
@@ -101,7 +101,6 @@ function TokenBlocks({ sessionState, percent }: { sessionState: SessionState, pe
 export default function TokenComparison() {
     const [sessionState, setSessionState] = useState<SessionState>(SESSION_STATE.NO_ISSUED)
     const [percent, setPercent] = useState(100)
-    const [packetActive, setPacketActive] = useState(false)
     const timeoutRef = useRef<number | null>(null)
     const packetTimeoutRef = useRef<number | null>(null)
 
@@ -118,12 +117,6 @@ export default function TokenComparison() {
         }, 5100)
         timeoutRef.current = timeoutId
         setSessionState(SESSION_STATE.VALID)
-
-        setPacketActive(false)
-        requestAnimationFrame(() => {
-            setPacketActive(true)
-            packetTimeoutRef.current = setTimeout(() => setPacketActive(false), 650)
-        })
     }
 
     useEffect(() => {
@@ -149,7 +142,6 @@ export default function TokenComparison() {
             eyebrowIcon={<KeyIcon />}>
             <div className="token-blocks-wrap">
                 <TokenBlocks sessionState={sessionState} percent={percent} />
-                <span className={clsx("token-packet", { active: packetActive })}></span>
             </div>
         </Sheet>
     );

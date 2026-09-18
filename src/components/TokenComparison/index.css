@@ -24,8 +24,8 @@
 
 .token-packet {
     position: absolute;
-    top: 36px;
-    left: 0;
+    top: var(--packet-start-top, 36px);
+    left: var(--packet-start-left, 0);
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -40,10 +40,10 @@
 }
 
 @keyframes token-packet-move {
-    0% { left: 0; opacity: 0; }
+    0% { left: var(--packet-start-left, 0); top: var(--packet-start-top, 36px); opacity: 0; }
     12% { opacity: 1; }
     85% { opacity: 1; }
-    100% { left: calc(100% - 8px); opacity: 0; }
+    100% { left: var(--packet-end-left, 100%); top: var(--packet-end-top, 36px); opacity: 0; }
 }
 
 .token-block {
@@ -51,7 +51,8 @@
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 22px;
-    max-width: 430px;
+    max-width: 100%;
+    flex: 1;
 }
 
 .token-header {
@@ -135,4 +136,10 @@ h4 {
 
 .token-stamp[data-stamp="DB-backed"] {
     color: var(--green)
+}
+
+@media (max-width: 356px) {
+    .token-field {
+        flex-wrap: wrap;
+    }
 }

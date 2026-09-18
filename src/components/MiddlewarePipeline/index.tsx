@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Sheet from "../Sheet";
 import type { SheetContent } from "../Sheet/ISheet";
 import type { Stage } from "./IMiddlewarePipeline";
@@ -60,18 +60,36 @@ const stages: Stage[] = [
 ];
 
 function Slider({ activeSlideItemIndex }: { activeSlideItemIndex?: number }) {
-    console.log(activeSlideItemIndex ? (activeSlideItemIndex * 37 + 84) : 0)
+    const sliderRef = useRef<HTMLDivElement>(null);
+    const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+    const [pulseTop, setPulseTop] = useState(0);
+
+    useLayoutEffect(() => {
+        const measure = () => {
+            if (!activeSlideItemIndex) return;
+            const item = itemRefs.current[activeSlideItemIndex - 1];
+            if (!item) return;
+            setPulseTop(item.offsetTop + item.offsetHeight / 2);
+        };
+
+        measure();
+        window.addEventListener("resize", measure);
+        return () => window.removeEventListener("resize", measure);
+    }, [activeSlideItemIndex]);
+
     return (
-        <div className="slider">
+        <div className="slider" ref={sliderRef}>
             <span className="slider-pulse" style={{
-                top: activeSlideItemIndex ? (activeSlideItemIndex - 1) * 93 + 42  : 0,
+                top: pulseTop,
                 opacity: activeSlideItemIndex ? 1 : 0
             }}></span>
             {stages.map((stage, index) => (
                 <div className={clsx("slider-item", {
                     "active-slider-item": activeSlideItemIndex && index === activeSlideItemIndex - 1,
                     "inactive-slider-item": activeSlideItemIndex && index !== activeSlideItemIndex - 1
-                })} data-category={stage.category} key={stage.title}>
+                })} data-category={stage.category} key={stage.title}
+                    ref={(el) => { itemRefs.current[index] = el; }}>
+                    <span className="slider-item-dot"></span>
                     <span className="slider-item-left">
                         <span className="slider-item-title">{stage.title}</span>
                         <span className="slider-item-description">{stage.description}</span>
