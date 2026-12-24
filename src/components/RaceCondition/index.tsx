@@ -7,14 +7,14 @@ import "./index.css";
 import { DatabaseIcon } from "../Sheet/icons";
 
 const sheetContent: SheetContent = {
-  title: "SECTION 03",
-  subTitle: "RATE LIMITING",
-  header: "The atomic upsert",
+  title: "SECTION 07",
+  subTitle: "LESSON",
+  header: "The limiter I built, then deleted",
   description:
-    "Two requests from the same user can land in the same millisecond. Whether the counter survives that depends entirely on where the increment happens.",
+    "My first per-user rate limiter kept its counters in Postgres. Two requests from the same user can land in the same millisecond, and whether the counter survives that depends entirely on where the increment happens. That bug taught me the atomic upsert. Then I removed the whole thing.",
   buttonText: "",
   footNote:
-    "Why Postgres, not Redis? Redis would be faster, but adds a second infrastructure dependency for a problem an atomic upsert already solves at this scale.",
+    "Why delete working code? It wrote to the database on every request, so the protection was loading the very thing it protected, and it needed a cleanup job for old rows. With one server instance, in-memory counters do the same job for free. The lesson stayed: put the check inside the write. It came back in section 06, where the same idea stops a refresh token from being used twice.",
 };
 
 const SQL_SNIPPET = `INSERT INTO rate_limits (user_id, count, window_start)
@@ -213,18 +213,19 @@ export default function RaceCondition() {
       <div className="rc-layers">
         <div className="rc-layers-left">
           <div className="rc-layer">
-            <h4>Layer 2 — per user</h4>
-            <p>Postgres, rate_limits — survives restarts.</p>
+            <h4>Today · every route</h4>
+            <p>global limiter, per IP: a coarse volume cap.</p>
           </div>
           <div className="rc-layer">
-            <h4>Layer 1 — per IP</h4>
-            <p>express-rate-limit, in memory — resets on restart.</p>
+            <h4>Today · per route</h4>
+            <p>signup per IP · login per email|IP and per email · /entries per user.</p>
           </div>
         </div>
         <div className="rc-layers-note">
           <p>
-            An anonymous request meets the IP layer only. An authenticated request passes through both, in
-            that order.
+            All of them are express-rate-limit with in-memory counters now; the rate_limits table was dropped in a
+            migration. Memory resets on restart and isn't shared between instances, so the next step is Redis,
+            before a second instance.
           </p>
         </div>
       </div>

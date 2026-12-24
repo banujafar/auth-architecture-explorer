@@ -1,12 +1,13 @@
 # Auth Boilerplate — Architecture Explorer
 
 An interactive, animated walkthrough of a real Express + TypeScript +
-Drizzle + Postgres auth backend — the request pipeline, access/refresh
-tokens, an atomic rate limiter, a timing-attack-safe login route, and
-the trade-offs behind each of those decisions.
+Drizzle + Postgres auth backend: the request pipeline, a breach-checked
+password policy, a timing-attack-safe login, two login rate limiters,
+access/refresh tokens with rotation and reuse detection, and the
+trade-offs behind each of those decisions.
 
 **Live demo:** [[link](https://auth-architecture-explorer.vercel.app/)]
-**Companion article:** [[link](https://dev.to/banujafar/building-an-auth-backend-jwt-refresh-tokens-rate-limiting-and-timing-attacks-explained-3mom)]
+**Companion article:** [[link](https://dev.to/banujafar/building-an-auth-backend-jwt-refresh-tokens-rate-limiting-and-timing-attacks-explained-3mom)] (written for the first version; the Postgres rate limiter and "no rotation" parts are out of date, this page is current)
 
 ![Hero screenshot](./public/hero.png)
 
@@ -14,15 +15,18 @@ the trade-offs behind each of those decisions.
 
 ## What this is
 
-Six sections, each one a small interactive piece of a backend's
-architecture, laid out like blueprint sheets:
+Nine sections, in the order a user meets them, each one a small
+interactive piece of a backend's architecture, laid out like blueprint sheets:
 
-1. **The request pipeline** — 8 middleware layers, animated in order
-2. **Two tokens, two jobs** — access (JWT, in-memory) vs. refresh (opaque, DB-backed)
-3. **The atomic upsert** — a naive rate limiter loses requests under concurrency; a single `INSERT ... ON CONFLICT` doesn't
-4. **The timing-attack defense** — why a "quick exit" on login leaks who has an account, and the dummy-hash fix
-5. **The schema at a glance** — the four tables and how they relate
-6. **What I'd do differently at scale** — three honest, named limitations, not swept under the rug
+1. **The request pipeline**: 8 middleware layers, animated in order
+2. **The password check**: length rules plus a breach check that uses k-anonymity, so the password never leaves the server
+3. **The timing-attack defense**: why a "quick exit" on login leaks who has an account, and the dummy-hash fix
+4. **Login throttling**: a strict `email|IP` counter and a loose per-email counter; try a botnet and a lockout attempt
+5. **Two tokens, two jobs**: access (JWT, in memory) vs. refresh (opaque, DB-backed, httpOnly cookie)
+6. **Rotation + reuse detection**: steal a refresh token and watch the server catch it, plus the atomic update that stops two parallel uses
+7. **Lesson: the limiter I built, then deleted**: a naive Postgres counter loses requests under concurrency, `INSERT ... ON CONFLICT` doesn't, and why the whole thing was later replaced
+8. **The schema at a glance**: the three tables and how they relate
+9. **What I'd do differently at scale**: six honest, named limitations, not swept under the rug
 
 Every interaction is a client-side simulation. There's no backend
 behind this repo — it's a teaching artifact for a backend that exists
@@ -74,14 +78,17 @@ src/
 ├── App.tsx
 ├── tokens.css                  # design tokens — colors, fonts, grid-paper texture
 └── components/
-    ├── Sheet/                  # shared wrapper every section is built on
+    ├── Sheet/                  # shared wrapper every section is built on (+ demo.css for the interactive demos)
     ├── Hero/
     ├── MiddlewarePipeline/      # section 1
-    ├── TokenComparison/         # section 2
-    ├── RaceCondition/           # section 3
-    ├── TimingAttack/            # section 4
-    ├── SchemaOverview/          # section 5
-    ├── AtScale/                 # section 6
+    ├── PasswordPolicy/          # section 2
+    ├── TimingAttack/            # section 3
+    ├── LoginThrottling/         # section 4
+    ├── TokenComparison/         # section 5
+    ├── RefreshRotation/         # section 6
+    ├── RaceCondition/           # section 7
+    ├── SchemaOverview/          # section 8
+    ├── AtScale/                 # section 9
     └── Footer/
 ```
 

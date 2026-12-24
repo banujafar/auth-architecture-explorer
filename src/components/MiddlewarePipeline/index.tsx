@@ -11,9 +11,9 @@ const sheetContent: SheetContent = {
     subTitle: "SERVER.TS",
     header: "The middleware pipeline",
     description:
-        "Every request falls through the same eight layers, in this order. Order is the design: the rate limiter sits above the routers so abuse never reaches a DB-heavy handler.",
+        "Every request falls through the same eight layers, in this order. Order is the design: the global rate limiter sits above the routers so abuse never reaches a DB-heavy handler.",
     buttonText: "Send request",
-    footNote: "Why does the rate limiter run before auth, when req.user is usually undefined there? Because it still has to protect unauthenticated routes like /auth/login — the per-user check only activates once something upstream has populated req.user."
+    footNote: "The global limiter is only a coarse volume cap per IP. The precise limits live on the routes: signup and login have their own (section 04), and /entries runs authentication first, then a per-user limiter, because only then does req.user exist. In production the app trusts a fixed number of proxy hops in X-Forwarded-For, so req.ip is the real client and not the load balancer; in dev it trusts none, so a client can't fake that header to dodge IP limits."
 };
 
 const stages: Stage[] = [
@@ -43,8 +43,8 @@ const stages: Stage[] = [
         category: "LOGGING",
     },
     {
-        title: "rateLimiterMiddleware",
-        description: "runs before routes so abuse never reaches DB-heavy handlers",
+        title: "globalLimiter",
+        description: "per IP, every route: a volume cap before any handler runs",
         category: "SECURITY",
     },
     {
@@ -54,7 +54,7 @@ const stages: Stage[] = [
     },
     {
         title: "routers",
-        description: "/auth -> authRouter",
+        description: "/auth → authRouter · /entries → entryRouter (authentication first)",
         category: "ROUTING",
     },
 ];

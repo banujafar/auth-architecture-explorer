@@ -6,7 +6,7 @@ import "./index.css";
 import { ClockIcon } from "../Sheet/icons";
 
 const sheetContent: SheetContent = {
-  title: "SECTION 04",
+  title: "SECTION 03",
   subTitle: "LOGIN",
   header: "The timing-attack defense",
   description:
