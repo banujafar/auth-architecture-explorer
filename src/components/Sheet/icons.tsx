@@ -57,3 +57,31 @@ export function WarningIcon() {
         </svg>
     );
 }
+
+export function LockIcon() {
+    return (
+        <svg {...iconProps}>
+            <rect x="3" y="7" width="10" height="7.4" rx="1.4" />
+            <path d="M5.2 7 V5 C5.2 3.45 6.45 2.2 8 2.2 C9.55 2.2 10.8 3.45 10.8 5 V7" />
+        </svg>
+    );
+}
+
+export function ShieldIcon() {
+    return (
+        <svg {...iconProps}>
+            <path d="M8 1.8 L13.4 3.8 V7.6 C13.4 10.9 11.1 13.4 8 14.4 C4.9 13.4 2.6 10.9 2.6 7.6 V3.8 Z" />
+            <path d="M5.6 8 L7.3 9.7 L10.6 6.3" />
+        </svg>
+    );
+}
+
+export function RotateIcon() {
+    return (
+        <svg {...iconProps}>
+            <path d="M13.2 6.4 A5.4 5.4 0 0 0 3.3 5.2" />
+            <path d="M2.8 9.6 A5.4 5.4 0 0 0 12.7 10.8" />
+            <path d="M3.1 2.6 V5.4 H5.9 M12.9 13.4 V10.6 H10.1" />
+        </svg>
+    );
+}

@@ -28,10 +28,11 @@ export default function Hero() {
 
                 <div className="hero-description">
                     <p>
-                        Six pieces of a real Express backend — the middleware onion, two tokens with two jobs, an atomic rate limiter, and a login that always takes the same time — taken apart and animated.</p>
+                        Nine pieces of a real Express backend, in the order a user meets them: the middleware onion, a breach check that never sends the password, a login that always takes the same time, two rate limiters, two tokens, and a refresh token that catches its own thief. Taken apart and animated.</p>
 
                     <div className="general-contents">
                         <span>8 middleware stages</span>
+                        <span>2 login limiters</span>
                         <span>2 token types</span>
                         <span>3 tables</span>
                     </div>

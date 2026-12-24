@@ -1,0 +1,86 @@
+.lt-target {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.lt-target code {
+  color: var(--text);
+}
+
+.lt-meters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.lt-meter {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  transition: border-color 200ms ease;
+}
+
+.lt-meter.full {
+  border-color: var(--red);
+}
+
+.lt-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.lt-meter-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text);
+}
+
+.lt-meter-count {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--amber);
+}
+
+.lt-meter.full .lt-meter-count {
+  color: var(--red);
+}
+
+.lt-meter-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.lt-meter-cells {
+  display: flex;
+  gap: 5px;
+}
+
+.lt-cell {
+  flex: 1;
+  height: 10px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 200ms ease;
+}
+
+.lt-cell.on {
+  background: var(--amber);
+}
+
+.lt-meter.full .lt-cell.on {
+  background: var(--red);
+}
+
+@media (max-width: 640px) {
+  .lt-meters {
+    grid-template-columns: 1fr;
+  }
+}

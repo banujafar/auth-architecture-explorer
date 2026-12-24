@@ -5,10 +5,10 @@ import "./index.css";
 import { DatabaseIcon } from "../Sheet/icons";
 
 const sheetContent: SheetContent = {
-  title: "SECTION 05",
+  title: "SECTION 08",
   subTitle: "DRIZZLE SCHEMA",
   header: "The schema at a glance",
-  description: "Four tables. Everything hangs off the user, and every query in the app is filtered by user_id.",
+  description: "Three tables. Everything hangs off the user (deleting the user cascades), and every entries query is filtered by user_id, so another user's entry is simply a 404.",
   buttonText: "",
 };
 
@@ -22,17 +22,17 @@ const TABLES: TableDef[] = [
   {
     key: "users",
     name: "users",
-    fields: ["id pk", "email unique", "password — bcrypt hash only", "created_at"],
+    fields: ["id pk", "email unique", "fullname", "password — bcrypt hash only", "created_at"],
   },
   {
     key: "refresh_tokens",
     name: "refresh_tokens",
-    fields: ["user_id", "token_hash — SHA-256 only", "revoked_at — null = valid"],
+    fields: ["user_id — indexed", "token_hash — SHA-256 only, unique", "expires_at — 7 days", "revoked_at — null = valid; kept for reuse detection"],
   },
   {
-    key: "rate_limits",
-    name: "rate_limits",
-    fields: ["user_id pk, one row per user", "count", "window_start"],
+    key: "entries",
+    name: "entries",
+    fields: ["user_id", "text", "visibility — private | public", "created_at — indexed with user_id"],
   },
 ];
 
